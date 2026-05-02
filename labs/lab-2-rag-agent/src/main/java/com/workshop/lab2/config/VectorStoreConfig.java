@@ -1,0 +1,49 @@
+package com.workshop.lab2.config;
+
+import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.vectorstore.redis.RedisVectorStore;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.data.redis.autoconfigure.DataRedisConnectionDetails;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import redis.clients.jedis.JedisPooled;
+
+/**
+ * Lab 2 — Explicit Redis vector store wiring.
+ *
+ * <p>Creates a {@link RedisVectorStore} backed by a {@link JedisPooled}
+ * connection and the Ollama embedding model. Making this explicit (rather
+ * than relying on autoconfiguration) lets you see exactly how Spring AI
+ * talks to Redis Stack's vector search engine.</p>
+ *
+ * <h2>Connection details</h2>
+ * <p>The {@link DataRedisConnectionDetails} bean is always present — Spring Boot's
+ * {@code RedisAutoConfiguration} synthesises it from {@code spring.data.redis.*}
+ * properties in production, and Testcontainers' {@code @ServiceConnection}
+ * publishes it pointing at the ephemeral container in tests. Either way, the
+ * vector store is wired without code changes.</p>
+ *
+ * <h2>Key insight</h2>
+ * <p>Redis Stack bundles RediSearch, which supports vector similarity
+ * indexes natively. The {@code initializeSchema(true)} call creates the
+ * index on first startup — open <a href="http://localhost:8001">RedisInsight</a>
+ * to inspect it.</p>
+ */
+@Configuration
+public class VectorStoreConfig {
+
+    @Bean
+    RedisVectorStore vectorStore(EmbeddingModel embeddingModel,
+                                 DataRedisConnectionDetails redisDetails,
+                                 @Value("${spring.ai.vectorstore.redis.index-name:workshop-docs}") String indexName,
+                                 @Value("${spring.ai.vectorstore.redis.initialize-schema:true}") boolean initializeSchema) {
+
+        var standalone = redisDetails.getStandalone();
+        var jedis = new JedisPooled(standalone.getHost(), standalone.getPort());
+
+        return RedisVectorStore.builder(jedis, embeddingModel)
+                .indexName(indexName)
+                .initializeSchema(initializeSchema)
+                .build();
+    }
+}

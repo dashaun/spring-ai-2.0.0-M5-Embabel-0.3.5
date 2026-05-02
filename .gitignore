@@ -1,0 +1,24 @@
+# --- IDE / editor / OS ----------------------------------------------------
+.idea/
+.claude/
+.opencode/
+opencode.jsonc
+*.iml
+.DS_Store
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+
+# VS Code
+.vscode/
+
+# --- Build output ---------------------------------------------------------
+# Catches every lab's target/ and any nested sample-project target/.
+target/
+
+# --- Logs ----------------------------------------------------------------
+*.log
