@@ -1,11 +1,11 @@
-package com.workshop.lab3;
+package com.workshop.lab4;
 
 import com.embabel.agent.test.unit.FakeOperationContext;
-import com.workshop.lab3.agent.CodeReviewAgent;
-import com.workshop.lab3.domain.CodeAnalysis;
-import com.workshop.lab3.domain.CodeAnalysisVerdict;
-import com.workshop.lab3.domain.CodeReviewRequest;
-import com.workshop.lab3.domain.ReviewReport;
+import com.workshop.lab4.agent.CodeReviewAgent;
+import com.workshop.lab4.domain.CodeAnalysis;
+import com.workshop.lab4.domain.CodeAnalysisVerdict;
+import com.workshop.lab4.domain.CodeReviewRequest;
+import com.workshop.lab4.domain.ReviewReport;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

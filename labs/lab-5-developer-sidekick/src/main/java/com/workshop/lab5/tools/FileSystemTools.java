@@ -1,4 +1,4 @@
-package com.workshop.lab4.tools;
+package com.workshop.lab5.tools;
 
 import io.modelcontextprotocol.client.McpSyncClient;
 import io.modelcontextprotocol.spec.McpSchema;
@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 /**
  * Lab 5 — Filesystem access via the Lab 3 MCP server.
  *
- * <p>In Lab 4, this class performed local {@code Files.*} operations.
+ * <p>Earlier in the workshop, this class would have used local {@code Files.*} operations.
  * Now it is a thin adapter over the MCP client — every call goes over
  * HTTP to the filesystem server built in Lab 3. The agent code is
  * unchanged; the tools are now networked services.</p>

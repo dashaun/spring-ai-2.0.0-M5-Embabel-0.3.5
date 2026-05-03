@@ -1,4 +1,4 @@
-package com.workshop.lab4.config;
+package com.workshop.lab5.config;
 
 import io.modelcontextprotocol.client.McpSyncClient;
 import org.springframework.context.annotation.Bean;

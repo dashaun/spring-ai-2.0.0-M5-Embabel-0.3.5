@@ -1,6 +1,6 @@
-package com.workshop.lab4;
+package com.workshop.lab5;
 
-import com.workshop.lab4.tools.FileSystemTools;
+import com.workshop.lab5.tools.FileSystemTools;
 import io.modelcontextprotocol.client.McpSyncClient;
 import io.modelcontextprotocol.spec.McpSchema;
 import org.junit.jupiter.api.Test;

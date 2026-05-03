@@ -1,4 +1,4 @@
-package com.workshop.lab3;
+package com.workshop.lab4;
 
 import org.springframework.boot.test.context.TestConfiguration;
 import org.testcontainers.ollama.OllamaContainer;

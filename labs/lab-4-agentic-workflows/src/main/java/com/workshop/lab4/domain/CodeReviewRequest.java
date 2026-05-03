@@ -1,7 +1,7 @@
-package com.workshop.lab3.domain;
+package com.workshop.lab4.domain;
 
 /**
- * Lab 3 — Domain model: a request to review a piece of code.
+ * Lab 4 — Domain model: a request to review a piece of code.
  *
  * <p>Embabel encourages a rich, typed domain model. These records flow
  * between actions — the planner uses their types to connect actions

@@ -1,4 +1,4 @@
-package com.workshop.lab3;
+package com.workshop.lab4;
 
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Integration test for the Lab 3 code review agent.
+ * Integration test for the Lab 4 code review agent.
  *
  * <p>Provisions Ollama via Testcontainers ({@link TestcontainersConfiguration}),
  * so this test runs without the workshop {@code infra/} stack up.</p>

@@ -1,4 +1,4 @@
-package com.workshop.lab4.domain;
+package com.workshop.lab5.domain;
 
 import java.util.List;
 import java.util.Map;

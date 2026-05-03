@@ -1,10 +1,10 @@
-package com.workshop.lab4.config;
+package com.workshop.lab5.config;
 
 import com.embabel.agent.api.common.AgentPlatformTypedOps;
 import com.embabel.agent.core.AgentPlatform;
 import com.embabel.agent.core.ProcessOptions;
-import com.workshop.lab4.domain.TaskRequest;
-import com.workshop.lab4.domain.TaskResult;
+import com.workshop.lab5.domain.TaskRequest;
+import com.workshop.lab5.domain.TaskResult;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.vectorstore.SearchRequest;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Lab 4 — Unified configuration and endpoints.
+ * Lab 5 — Unified configuration and endpoints.
  *
  * <p>This wires together RAG (from Lab 2), Embabel agents (from Lab 3),
  * and MCP tools into a single developer assistant.</p>
@@ -72,7 +72,7 @@ public class SidekickConfig {
      * Execute a developer task — the full sidekick pipeline.
      *
      * <pre>
-     * curl -X POST http://localhost:8084/task \
+     * curl -X POST http://localhost:8085/task \
      *   -H "Content-Type: application/json" \
      *   -d '{
      *     "description": "Add a /health endpoint that returns JVM memory stats",

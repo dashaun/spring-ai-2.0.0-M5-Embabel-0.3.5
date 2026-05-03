@@ -14,17 +14,15 @@ A hands-on workshop where Java developers build AI agents that run entirely on t
 
 ```bash
 # 1. Start infrastructure
+# The Ollama image (dashaun/testcontainer-ollama-qwen2.5-coder_1.5b) ships with
+# both qwen2.5-coder:1.5b and nomic-embed-text pre-baked — no model pull needed.
 cd infra && docker compose up -d
 
-# 2. Pull models
-docker compose exec ollama ollama pull qwen2.5-coder:1.5b
-docker compose exec ollama ollama pull nomic-embed-text
-
-# 3. Run Lab 1
+# 2. Run Lab 1
 cd ../labs/lab-1-hello-llm
-mvn spring-boot:run
+./mvnw spring-boot:run
 
-# 4. Test it
+# 3. Test it
 curl "http://localhost:8080/chat?message=Hello"
 ```
 

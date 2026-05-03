@@ -1,15 +1,15 @@
-package com.workshop.lab4.agent;
+package com.workshop.lab5.agent;
 
 import com.embabel.agent.api.annotation.Action;
 import com.embabel.agent.api.annotation.AchievesGoal;
 import com.embabel.agent.api.annotation.Agent;
 import com.embabel.agent.api.annotation.Export;
 import com.embabel.agent.api.common.Ai;
-import com.workshop.lab4.domain.GeneratedCode;
-import com.workshop.lab4.domain.ProjectContext;
-import com.workshop.lab4.domain.TaskRequest;
-import com.workshop.lab4.domain.TaskResult;
-import com.workshop.lab4.tools.FileSystemTools;
+import com.workshop.lab5.domain.GeneratedCode;
+import com.workshop.lab5.domain.ProjectContext;
+import com.workshop.lab5.domain.TaskRequest;
+import com.workshop.lab5.domain.TaskResult;
+import com.workshop.lab5.tools.FileSystemTools;
 import org.springframework.ai.chat.client.ChatClient;
 
 import java.io.IOException;

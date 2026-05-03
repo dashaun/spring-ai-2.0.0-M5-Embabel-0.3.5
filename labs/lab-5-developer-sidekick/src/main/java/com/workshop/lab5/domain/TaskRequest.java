@@ -1,4 +1,4 @@
-package com.workshop.lab4.domain;
+package com.workshop.lab5.domain;
 
 /**
  * A developer task the sidekick should perform.

@@ -1,15 +1,15 @@
-package com.workshop.lab3.agent;
+package com.workshop.lab4.agent;
 
 import com.embabel.agent.api.annotation.Action;
 import com.embabel.agent.api.annotation.AchievesGoal;
 import com.embabel.agent.api.annotation.Agent;
 import com.embabel.agent.api.common.Ai;
-import com.workshop.lab3.domain.CodeAnalysis;
-import com.workshop.lab3.domain.CodeReviewRequest;
-import com.workshop.lab3.domain.ReviewReport;
+import com.workshop.lab4.domain.CodeAnalysis;
+import com.workshop.lab4.domain.CodeReviewRequest;
+import com.workshop.lab4.domain.ReviewReport;
 
 /**
- * Lab 3 — A code review agent built with Embabel's annotation model.
+ * Lab 4 — A code review agent built with Embabel's annotation model.
  *
  * <h2>How it works</h2>
  * <p>Embabel uses <strong>Goal-Oriented Action Planning (GOAP)</strong>.

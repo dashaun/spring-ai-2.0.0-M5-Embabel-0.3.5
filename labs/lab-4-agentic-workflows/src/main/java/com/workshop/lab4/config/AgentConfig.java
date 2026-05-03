@@ -1,16 +1,16 @@
-package com.workshop.lab3.config;
+package com.workshop.lab4.config;
 
 import com.embabel.agent.api.common.AgentPlatformTypedOps;
 import com.embabel.agent.core.AgentPlatform;
 import com.embabel.agent.core.ProcessOptions;
-import com.workshop.lab3.domain.CodeReviewRequest;
-import com.workshop.lab3.domain.ReviewReport;
+import com.workshop.lab4.domain.CodeReviewRequest;
+import com.workshop.lab4.domain.ReviewReport;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Lab 3 — Invoking the agent through the Embabel platform.
+ * Lab 4 — Invoking the agent through the Embabel platform.
  *
  * <p>The {@link AgentPlatform} is the entry point for running agents.
  * You provide input and a goal type — the platform finds agents that

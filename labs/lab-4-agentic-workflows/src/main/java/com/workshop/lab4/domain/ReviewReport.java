@@ -1,4 +1,4 @@
-package com.workshop.lab3.domain;
+package com.workshop.lab4.domain;
 
 /**
  * The final, human-readable review report — this is the Goal.

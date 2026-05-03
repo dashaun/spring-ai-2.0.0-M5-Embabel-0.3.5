@@ -1,4 +1,4 @@
-package com.workshop.lab4.config;
+package com.workshop.lab5.config;
 
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.vectorstore.redis.RedisVectorStore;

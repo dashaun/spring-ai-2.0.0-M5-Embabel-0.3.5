@@ -1,4 +1,4 @@
-package com.workshop.lab4;
+package com.workshop.lab5;
 
 import org.springframework.boot.test.context.TestConfiguration;
 import org.testcontainers.containers.GenericContainer;

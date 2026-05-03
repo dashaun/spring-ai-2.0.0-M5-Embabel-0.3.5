@@ -1,4 +1,4 @@
-package com.workshop.lab3.domain;
+package com.workshop.lab4.domain;
 
 public enum SecurityRiskLevel {
     LOW,
