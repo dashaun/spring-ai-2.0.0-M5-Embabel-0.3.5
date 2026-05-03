@@ -32,8 +32,8 @@ The test:
 **All tests green? You're ready.**
 
 Notes:
-- If tests fail, check Ollama is running and qwen2.5-coder:1.5b is pulled
-- Embabel planner timeout: increase embabel.planning.timeout-seconds in application.yml
+- The test uses Testcontainers to start its own Ollama container — `infra/` does not need to be running
+- If tests time out during planning, increase `embabel.planning.timeout-seconds` in `application.yml`
 
 ---
 

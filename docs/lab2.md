@@ -31,8 +31,8 @@ The test verifies:
 **All tests green? You're ready.**
 
 Notes:
-- If tests fail, check that Redis is running: redis-cli ping should return PONG
-- Check that Ollama has both models: qwen2.5-coder:1.5b and nomic-embed-text
+- The test uses Testcontainers for both Redis Stack and Ollama, so it runs without `infra/`
+- If tests fail, confirm Docker is running: `docker info`
 
 ---
 
@@ -86,7 +86,7 @@ public void ingestDocuments() throws IOException {
 }
 ```
 
-Tika reads any format. The splitter creates overlapping chunks.
+Tika reads any format. The token text splitter breaks documents into chunk-sized pieces for embedding.
 
 ---
 

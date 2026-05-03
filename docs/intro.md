@@ -8,7 +8,7 @@ DaShaun Carter | Spring Developer Advocate
 
 Notes:
 - Welcome everyone. Today we're building AI agents that run entirely on your laptop — no cloud API keys required.
-- 3-4 hour hands-on workshop with four progressive labs.
+- 4-5 hour hands-on workshop with five progressive labs.
 - Encourage attendees to struggle during labs — that's where learning happens.
 
 ---
@@ -95,7 +95,7 @@ Notes:
 
 Notes:
 - Pre-pull Docker images during welcome: `docker compose pull`
-- Ollama model pulls take several minutes — start this early
+- The Ollama image is large (models are pre-baked) — kick this off early
 - All labs are self-contained — no cloud API keys needed
 - After setup, workshop works offline
 
@@ -117,23 +117,19 @@ cd infra
 docker compose up -d
 ```
 
-Pull the models (this takes a few minutes):
-
-```bash
-docker compose exec ollama ollama pull qwen2.5-coder:1.5b
-docker compose exec ollama ollama pull nomic-embed-text
-```
+The Ollama image (`dashaun/testcontainer-ollama-qwen2.5-coder_1.5b`) ships with both `qwen2.5-coder:1.5b` and `nomic-embed-text` pre-baked — no `ollama pull` step required.
 
 Notes:
-- Start this early — model pulls take several minutes
-- Wi-Fi-free fallback: pre-pull to a USB drive before the workshop
+- The custom image bundles both models, so the only download is the image itself
+- First-time `docker compose up` will pull the image — kick this off during the welcome
+- Wi-Fi-free fallback: pre-pull the image to a USB drive before the workshop
 
 ---
 
 ## Verify Infrastructure
 
 ```bash
-# Ollama API — should list pulled models
+# Ollama API — should list qwen2.5-coder:1.5b and nomic-embed-text
 curl http://localhost:11434/api/tags
 
 # Redis — should return PONG

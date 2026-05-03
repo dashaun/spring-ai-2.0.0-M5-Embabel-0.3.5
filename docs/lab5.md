@@ -20,23 +20,21 @@ Notes:
 Confirm the lab is ready before you start:
 
 ```bash
-# Lab 3 must be running first
-cd labs/lab-3-mcp-filesystem-server && ./mvnw spring-boot:run &
-
 cd labs/lab-5-developer-sidekick
 ./mvnw test
 ```
 
 The test verifies:
-- The `FileSystemTools` can call Lab 3's MCP server
 - The application context loads with all components wired
-- Redis and Ollama are reachable
+- `FileSystemTools` calls go through to a mocked `McpSyncClient`
+- Real Ollama and Redis Stack containers are started by Testcontainers
 
 **All tests green? You're ready.**
 
 Notes:
-- If tests fail, confirm Lab 3 is running: `curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8083/mcp` should print `400`
-- Check Redis: redis-cli ping
+- Tests do **not** require Lab 3 to be running — the MCP client is mocked
+- For the live demo (`./mvnw spring-boot:run`), Lab 3 must be running on port 8083
+- Smoke-check Lab 3: `curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8083/mcp` prints `400` when the server is up
 
 ---
 
@@ -60,21 +58,22 @@ Notes:
 
 ## Key Concept: Connecting to Your MCP Server
 
-Lab 5 connects to the Java MCP server you built in Lab 3 — over HTTP:
+Lab 5 connects to the Java MCP server you built in Lab 3 — over Streamable HTTP:
 
 ```yaml
 spring:
   ai:
     mcp:
       client:
-        sse:
+        streamable-http:
           connections:
             filesystem:
               url: http://localhost:8083
 ```
 
-Spring AI's MCP client auto-configures a `McpSyncClient` bean for each connection.
-No `npx`. No Node.js. **Pure Java, all the way down.**
+The transport (`streamable-http`) matches Lab 3's `protocol: STREAMABLE` server config — no SSE required. Spring AI's MCP client auto-configures a `McpSyncClient` bean for each connection.
+
+**No `npx`. No Node.js. Pure Java, all the way down.**
 
 ---
 
@@ -88,17 +87,21 @@ public class FileSystemTools {
 
     private final McpSyncClient mcpSyncClient;
 
-    public String listProjectFiles(String path) {
-        return callTool("list_files", Map.of("path", path));
+    public FileSystemTools(McpSyncClient mcpSyncClient) {
+        this.mcpSyncClient = mcpSyncClient;
     }
 
-    private String callTool(String toolName, Map<String, Object> args) {
-        McpSchema.CallToolResult result =
-            mcpSyncClient.callTool(new McpSchema.CallToolRequest(toolName, args));
+    public String listProjectFiles(String relativePath) {
+        return callTool("list_files", Map.of("path", relativePath));
+    }
+
+    private String callTool(String toolName, Map<String, Object> arguments) {
+        McpSchema.CallToolResult result = mcpSyncClient.callTool(
+                new McpSchema.CallToolRequest(toolName, arguments));
         return result.content().stream()
-            .filter(c -> c instanceof McpSchema.TextContent)
-            .map(c -> ((McpSchema.TextContent) c).text())
-            .collect(Collectors.joining("\n"));
+                .filter(c -> c instanceof McpSchema.TextContent)
+                .map(c -> ((McpSchema.TextContent) c).text())
+                .collect(Collectors.joining("\n"));
     }
 }
 ```
@@ -212,10 +215,10 @@ curl -X POST http://localhost:8085/task \
 ```
 
 Watch the agent:
-1. Scan `sample-project/` via filesystem tools
-2. Read `pom.xml` and `GreetingController.java`
-3. Generate a `HealthController.java` matching your conventions
-4. Write it to disk
+1. Scan `sample-project/` via filesystem tools (over MCP, against Lab 3's workspace)
+2. Read `pom.xml` and the existing controller(s) to learn conventions
+3. Generate a new `HealthController.java` matching the project style
+4. Write it to disk — it appears under `lab-3-mcp-filesystem-server/workspace/sample-project/`
 
 Notes:
 - This is the showstopper moment

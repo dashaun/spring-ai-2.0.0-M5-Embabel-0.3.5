@@ -6,8 +6,8 @@
 
 Notes:
 - Timing: ~10 minutes
-- Review the journey: ChatClient → RAG → GOAP → Tools
-- The demo that sold the workshop: Lab 4's curl command that writes code to the project
+- Review the journey: ChatClient → RAG → Tools (MCP) → GOAP → Full Stack
+- The demo that sold the workshop: Lab 5's curl command that writes code to the project
 
 ---
 

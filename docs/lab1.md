@@ -30,8 +30,8 @@ The test verifies:
 **All tests green? You're ready.**
 
 Notes:
-- If tests fail, check that Ollama is running and the model is pulled
-- curl http://localhost:11434/api/tags should list qwen2.5-coder:1.5b
+- The test uses Testcontainers to start its own Ollama container, so it works even without `infra/` running
+- If tests fail, confirm Docker is running: `docker info`
 
 ---
 

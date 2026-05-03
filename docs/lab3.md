@@ -52,10 +52,10 @@ The LLM can reason. It can retrieve. Now we give it **hands**.
 **Model Context Protocol** is an open standard for connecting AI models to external tools and resources.
 
 ```text
-MCP Client (Lab 5)  ←──HTTP/SSE──→  MCP Server (Lab 3)
-     │                                      │
-     │  "call list_files(.)"                │  Files.walk(workspace)
-     └──────────────────────────────────────┘
+MCP Client (Lab 5)  ←──Streamable HTTP──→  MCP Server (Lab 3)
+     │                                              │
+     │  "call list_files(.)"                        │  Files.walk(workspace)
+     └──────────────────────────────────────────────┘
 ```
 
 - Any LLM framework can be an MCP client
@@ -214,7 +214,7 @@ public String create_directory(
 }
 ```
 
-Restart the server and verify the new tool appears in the SSE stream.
+Restart the server and re-run the `initialize` probe — `create_directory` will appear in the `tools/list` response.
 
 **No ToolConfig changes needed** — `MethodToolCallbackProvider` picks it up automatically.
 
