@@ -12,7 +12,7 @@ import org.springframework.context.event.EventListener;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Service;
-
+import org.springframework.core.io.UrlResource;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

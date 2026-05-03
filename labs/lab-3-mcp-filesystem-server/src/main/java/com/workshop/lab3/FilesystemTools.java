@@ -68,6 +68,16 @@ public class FilesystemTools {
         }
     }
 
+//    @Tool(description = "Create a directory (and parent directories) in the workspace")
+//    public String create_directory(
+//            @ToolParam(description = "Relative directory path to create") String path) {
+//        Path dir = resolve(path);
+//        try {
+//            Files.createDirectories(dir);
+//            return "Created directory: " + path;
+//        } catch (IOException e) { throw new UncheckedIOException(e); }
+//    }
+
     private Path resolve(String relativePath) {
         Path workspace = Path.of(workspacePath).toAbsolutePath().normalize();
         Path resolved = workspace.resolve(relativePath).normalize();

@@ -4,6 +4,10 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import java.net.MalformedURLException;
+import org.springframework.web.bind.annotation.PostMapping;
+import com.workshop.lab2.service.DocumentIngestionService;
 
 /**
  * Lab 2 — Ask questions against your ingested documentation.
@@ -23,7 +27,7 @@ public class DocAgentController {
     private final ChatClient ragChatClient;
 //    private final DocumentIngestionService ingestionService; //pull in ingestionService
 
-    public DocAgentController(ChatClient ragChatClient) {
+    public DocAgentController(ChatClient ragChatClient /*, DocumentIngestionService ingestionService */) {
         this.ragChatClient = ragChatClient;
 //        this.ingestionService = ingestionService; //pull in ingestionService
     }
